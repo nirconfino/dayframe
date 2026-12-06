@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{background:#10131a;color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+  padding:var(--pad);position:relative}
+/* soft accent glow, keeps the flat dark from looking cheap */
+body::after{content:'';position:absolute;width:760px;height:760px;border-radius:50%;
+  right:-290px;bottom:-330px;pointer-events:none;
+  background:radial-gradient(circle,rgba(47,91,234,.30) 0%,rgba(47,91,234,.10) 42%,transparent 70%)}
+.brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:650;
+  letter-spacing:-.01em;position:relative;z-index:2}
+.dot{width:19px;height:19px;border-radius:50%;background:#2f5bea;flex:none}
+.spacer{flex:1}
+h1{font-size:var(--h1);line-height:1.04;letter-spacing:-.035em;font-weight:700;
+  position:relative;z-index:2;margin-bottom:var(--gap)}
+h1 em{font-style:normal;color:#7e9bf7}
+.week{display:flex;gap:var(--wkgap);position:relative;z-index:2;margin-bottom:var(--gap)}
+.day{flex:1;border-radius:10px;background:rgba(255,255,255,.07);
+  height:var(--wkh);display:flex;flex-direction:column;justify-content:flex-end;
+  padding:12px 0 14px;align-items:center;
+  font-size:21px;font-weight:600}
+.day span{color:#8891a3}
+.day.on{background:#2f5bea;box-shadow:0 14px 40px rgba(47,91,234,.45)}
+.day.on span{color:#fff}
+.sub{font-size:var(--sub);color:#aeb8ca;line-height:1.4;position:relative;z-index:2;
+  letter-spacing:-.01em}
+.sub b{color:#fff;font-weight:600}
+</style></head>
+<body>
+  <div class="brand"><span class="dot"></span>Dayframe</div>
+  <div class="spacer" style="flex:1"></div>
+  <h1>Plan your week<br>in <em>ten minutes</em>.</h1>
+  <div class="week">
+    <div class="day"><span>M</span></div>
+    <div class="day"><span>T</span></div>
+    <div class="day"><span>W</span></div>
+    <div class="day"><span>T</span></div>
+    <div class="day"><span>F</span></div>
+    <div class="day"><span>S</span></div>
+    <div class="day on"><span>SUN</span></div>
+  </div>
+  <p class="sub"><b>One short email, every Sunday.</b><br>No apps. No logins. Free.</p>
+  <div class="spacer" style="flex:.42"></div>
+</body></html>
