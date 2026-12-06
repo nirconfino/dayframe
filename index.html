@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayframe — Plan your week in 10 minutes</title>
+<meta name="description" content="A short Sunday email that helps you plan the week ahead in ten minutes. Join the waitlist.">
+<meta property="og:title" content="Dayframe — Plan your week in 10 minutes">
+<meta property="og:description" content="A short Sunday email that helps you plan the week ahead in ten minutes.">
+<meta property="og:type" content="website">
+
+<!-- ============================================================
+     CONFIG — edit these three lines, nothing else is required.
+     ============================================================ -->
+<script>
+window.CONFIG = {
+  pixelId:    '',          // Meta Pixel / Dataset ID, e.g. '1234567890123456'
+  formspreeId:'',          // optional Formspree form id, e.g. 'xyzabcde'  (free: formspree.io)
+  goatcounter:'',          // optional GoatCounter code, e.g. 'dayframe'  (free: goatcounter.com)
+  brand:      'Dayframe'
+};
+</script>
+
+<!-- Meta Pixel (only initialises once CONFIG.pixelId is filled in) -->
+<script>
+(function(){
+  var id = (window.CONFIG && window.CONFIG.pixelId || '').trim();
+  window.__pixelEvents = [];
+  if (!id) { window.fbq = function(){ window.__pixelEvents.push(['SKIPPED'].concat([].slice.call(arguments))); }; return; }
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,
+  'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+  window.__pixelEvents.push(['init', id], ['track','PageView']);
+})();
+</script>
+
+<!-- GoatCounter: a free traffic counter independent of Meta (optional) -->
+<script>
+(function(){
+  var code = (window.CONFIG && window.CONFIG.goatcounter || '').trim();
+  if (!code) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+  s.src = '//gc.zgo.at/count.js';
+  document.head.appendChild(s);
+})();
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#10131a; --body:#4a5260; --line:#e4e7ec; --bg:#ffffff; --soft:#f6f7f9;
+  --accent:#2f5bea; --accent-ink:#ffffff; --radius:12px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--body);background:var(--bg);
+  line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);line-height:1.2;margin:0 0 .5em;letter-spacing:-.02em}
+a{color:var(--accent)}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+
+/* hero */
+.hero{background:var(--ink);color:#c8cfdd;padding:64px 0 72px}
+.hero h1{color:#fff;font-size:clamp(30px,6.5vw,46px);margin-bottom:16px}
+.hero p.sub{font-size:clamp(17px,2.6vw,20px);margin:0 0 30px;max-width:30em}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:650;color:#fff;
+  letter-spacing:-.01em;margin-bottom:38px;font-size:17px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);display:block}
+
+/* form */
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
+input[type=email]{flex:1 1 220px;min-width:0;padding:14px 16px;font-size:16px;
+  font-family:inherit;border:1px solid transparent;border-radius:var(--radius);
+  background:#fff;color:var(--ink)}
+input[type=email]:focus{outline:2px solid var(--accent);outline-offset:2px}
+button{padding:14px 24px;font-size:16px;font-weight:600;font-family:inherit;
+  background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius);
+  cursor:pointer;transition:filter .15s}
+button:hover{filter:brightness(1.1)}
+button[disabled]{opacity:.6;cursor:default}
+.micro{font-size:14px;margin:14px 0 0;color:#8e98ab}
+.err{color:#ff9c8f;font-size:14px;margin:12px 0 0;min-height:1.2em}
+
+/* body sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(22px,4vw,28px)}
+.cards{display:grid;gap:20px;margin-top:28px}
+@media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--soft);border-radius:var(--radius);padding:22px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px}
+ol{padding-left:1.1em}
+ol li{margin-bottom:10px}
+footer{padding:34px 0 56px;font-size:14.5px;color:#8a93a3}
+footer a{color:#8a93a3}
+
+/* debug panel — only visible with ?debug=1 */
+#dbg{display:none;position:fixed;right:12px;bottom:12px;width:min(360px,calc(100vw - 24px));
+  max-height:62vh;overflow:auto;background:#0b0e14;color:#9fe8b6;border:1px solid #27303f;
+  border-radius:10px;padding:14px 16px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+  z-index:999;box-shadow:0 10px 36px rgba(0,0,0,.4)}
+#dbg h4{color:#fff;font:600 12.5px/1.4 var(--font);margin:0 0 8px;letter-spacing:.06em;text-transform:uppercase}
+#dbg .row{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-bottom:1px solid #1b2230}
+#dbg .k{color:#64748b}
+#dbg .v{text-align:right;word-break:break-all}
+#dbg .bad{color:#ff8f7a}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span><span id="brandName">Dayframe</span></span>
+    <h1>Plan your whole week in ten minutes.</h1>
+    <p class="sub">One short email every Sunday morning: a simple framework, three questions,
+       and a clean slate for the week ahead. No apps to install.</p>
+
+    <form id="signup" novalidate>
+      <input type="email" name="email" id="email" placeholder="you@example.com"
+             autocomplete="email" required aria-label="Email address">
+      <button type="submit" id="submitBtn">Join the waitlist</button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+    <p class="micro">Free. One email a week. Unsubscribe in one click.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <h2>What you get</h2>
+    <div class="cards">
+      <div class="card"><h3>Sunday reset</h3><p>A ten-minute routine that turns a messy
+        to-do list into a week you can actually see.</p></div>
+      <div class="card"><h3>Three questions</h3><p>The same three prompts every week.
+        Boring on purpose — that is why it sticks.</p></div>
+      <div class="card"><h3>One page</h3><p>No dashboard, no login, no streaks to maintain.
+        Just an email you read and act on.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How it works</h2>
+    <ol>
+      <li>Join the waitlist with your email.</li>
+      <li>Every Sunday at 8am you get the week's framework.</li>
+      <li>Spend ten minutes on it. Close the tab. Go live your week.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>&copy; <span id="yr"></span> <span class="brandName">Dayframe</span>. This is a personal project.
+     &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
+</footer>
+
+<div id="dbg"></div>
+
+<script>
+(function(){
+  var CFG = window.CONFIG || {};
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- brand + year ---------- */
+  if (CFG.brand) {
+    document.title = CFG.brand + ' — Plan your week in 10 minutes';
+    $('#brandName').textContent = CFG.brand;
+    document.querySelectorAll('.brandName').forEach(function(n){ n.textContent = CFG.brand; });
+  }
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- capture UTM + click ids, persist for the session ---------- */
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var qs = new URLSearchParams(location.search);
+  var attr = {};
+  try { attr = JSON.parse(sessionStorage.getItem('attr') || '{}'); } catch(e) {}
+  KEYS.forEach(function(k){ if (qs.get(k)) attr[k] = qs.get(k); });
+  if (!attr.landed_at) attr.landed_at = new Date().toISOString();
+  if (!attr.referrer)  attr.referrer  = document.referrer || '(direct)';
+  try { sessionStorage.setItem('attr', JSON.stringify(attr)); } catch(e) {}
+
+  /* ---------- local visit counter (your own eyeball check) ---------- */
+  var visits = 1;
+  try {
+    visits = (parseInt(localStorage.getItem('visits') || '0', 10) || 0) + 1;
+    localStorage.setItem('visits', visits);
+  } catch(e) {}
+
+  /* ---------- scroll depth -> ViewContent ---------- */
+  var fired = false;
+  window.addEventListener('scroll', function(){
+    if (fired) return;
+    var pct = (window.scrollY + window.innerHeight) / document.body.scrollHeight;
+    if (pct > 0.5) { fired = true; fbq('track','ViewContent'); log('ViewContent (50% scroll)'); }
+  }, { passive:true });
+
+  /* ---------- form submit ---------- */
+  var form = $('#signup'), btn = $('#submitBtn'), err = $('#err');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('#email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      err.textContent = 'Please enter a valid email address.'; return;
+    }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Joining…';
+
+    fbq('track','Lead'); log('Lead');
+
+    var payload = Object.assign({ email: email }, attr);
+    try { localStorage.setItem('lastSignup', JSON.stringify(payload)); } catch(e) {}
+
+    var done = function(){ location.href = 'thanks.html'; };
+
+    if ((CFG.formspreeId || '').trim()) {
+      fetch('https://formspree.io/f/' + CFG.formspreeId.trim(), {
+        method:'POST', headers:{ 'Accept':'application/json','Content-Type':'application/json' },
+        body: JSON.stringify(payload)
+      }).then(done).catch(function(){
+        err.textContent = 'Could not reach the form service — saved locally.'; done();
+      });
+    } else {
+      setTimeout(done, 250);   // no backend configured: still a complete funnel for ad practice
+    }
+  });
+
+  /* ---------- debug panel: add ?debug=1 to the URL ---------- */
+  function log(ev){ (window.__pixelEvents = window.__pixelEvents || []).push(['track', ev]); render(); }
+  function row(k,v,bad){ return '<div class="row"><span class="k">'+k+'</span>'+
+    '<span class="v'+(bad?' bad':'')+'">'+String(v)+'</span></div>'; }
+  function render(){
+    var el = $('#dbg'); if (el.style.display !== 'block') return;
+    var hasPixel = !!(CFG.pixelId||'').trim();
+    var h = '<h4>Traffic debug</h4>';
+    h += row('pixel id', hasPixel ? CFG.pixelId : 'NOT SET', !hasPixel);
+    h += row('fbq loaded', (window.fbq && window.fbq.loaded) ? 'yes' : 'no', !(window.fbq && window.fbq.loaded));
+    h += row('visits (this browser)', visits);
+    h += row('goatcounter', (CFG.goatcounter||'').trim() || 'not set');
+    h += row('referrer', attr.referrer);
+    KEYS.forEach(function(k){ h += row(k, attr[k] || '—', k==='utm_source' && !attr[k]); });
+    h += '<h4 style="margin-top:12px">Events</h4>';
+    (window.__pixelEvents||[]).forEach(function(e){ h += row(e[0], e.slice(1).join(' ')); });
+    el.innerHTML = h;
+  }
+  if (qs.get('debug') === '1') { $('#dbg').style.display = 'block'; setTimeout(render, 900); render(); }
+})();
+</script>
+</body>
+</html>
